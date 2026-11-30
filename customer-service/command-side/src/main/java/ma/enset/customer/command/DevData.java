@@ -1,6 +1,6 @@
 package ma.enset.customer.command;
 
-import ma.enset.contracts.CustomerMessages.*;
+import ma.enset.customer.command.CustomerCommands.*;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.axonframework.eventsourcing.eventstore.EventStore;
 import org.springframework.boot.CommandLineRunner;

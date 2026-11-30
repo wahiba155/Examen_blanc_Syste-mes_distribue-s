@@ -25,7 +25,7 @@ public class OrderProjection {
     @EventHandler @Transactional public void on(OrderActivated e) { updateStatus(e.id(),OrderStatus.ACTIVATED); }
     @EventHandler @Transactional public void on(OrderStatusChanged e) { updateStatus(e.id(),e.status()); }
     private void updateStatus(String id, OrderStatus status) { var o=repository.findById(id).orElseThrow(); o.status=status; repository.save(o); }
-    @QueryHandler @Transactional(readOnly=true) public List<OrderView> handle(GetOrders q) { return repository.findAll().stream().map(this::view).toList(); }
+    @QueryHandler @Transactional(readOnly=true) public OrderList handle(GetOrders q) { return new OrderList(repository.findAll().stream().map(this::view).toList()); }
     @QueryHandler @Transactional(readOnly=true) public OrderView handle(GetOrder q) { return repository.findById(q.id()).map(this::view).orElse(null); }
     private OrderView view(OrderEntity o) {
         var lines=o.items.stream().map(i -> new ItemView(i.id,i.productId,i.quantity,i.unitPrice,i.discount)).toList();

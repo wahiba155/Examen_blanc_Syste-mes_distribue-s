@@ -1,14 +1,20 @@
 package ma.enset.inventory.command;
 
 import java.util.*;
+import java.math.BigDecimal;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import ma.enset.contracts.InventoryMessages.*;
+import ma.enset.inventory.command.InventoryCommands.*;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController @RequestMapping("/api")
 public class InventoryCommandController {
+    public record CategoryInput(@NotBlank String name,@NotBlank String description) { }
+    public record ProductInput(@NotBlank String name,@NotNull @DecimalMin(value="0",inclusive=false) @Digits(integer=17,fraction=2) BigDecimal price,@Min(0) int stockQuantity,@NotNull ProductStatus status,@NotBlank String categoryId) { }
+    public record StockInput(@NotNull @Min(0) Integer quantity) { }
     private final CommandGateway commands;
     public InventoryCommandController(CommandGateway commands) { this.commands=commands; }
     @PostMapping("/categories") @ResponseStatus(HttpStatus.CREATED)

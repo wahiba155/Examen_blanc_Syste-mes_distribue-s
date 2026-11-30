@@ -12,7 +12,7 @@ Sujet lu intégralement : `Examen blanc systèmes distribués.pdf` (une page, on
 10. Spring Security/JWT : signature RSA, validation Gateway et services ; mot de passe BCrypt fourni par environnement.
 11. Compose : réseau privé, schémas distincts, volumes et contrôles de santé.
 
-Versions retenues : Java 21, Spring Boot 3.5.13, Spring Cloud 2025.0.3, Axon Framework 4.13.2, Angular 21. Les versions de Kafka client/Streams sont alignées par le BOM Spring Boot.
+Versions retenues après validation : Java 21, Spring Boot 3.5.13, Spring Cloud 2025.0.3, Axon Framework 4.12.3 et connecteur Java 2024.2.5 explicitement aligné, Angular 21. Les versions de Kafka client/Streams sont alignées par le BOM Spring Boot. L'essai initial Axon 4.13 a révélé un connecteur transitoire incompatible ; il a été corrigé avant validation métier.
 
 Remise : taux décimal entre 0 et 1 inclus (0,10 = 10 %). Total = somme quantité × prix unitaire × (1 − remise), arrondi à deux décimales. Les prix sont figés à l'ajout d'une ligne.
 

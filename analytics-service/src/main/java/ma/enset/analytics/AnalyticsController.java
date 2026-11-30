@@ -2,7 +2,7 @@ package ma.enset.analytics;
 
 import java.time.*;
 import java.util.*;
-import ma.enset.contracts.OrderMessages.WindowStats;
+import java.math.BigDecimal;
 import org.apache.kafka.streams.*;
 import org.apache.kafka.streams.errors.InvalidStateStoreException;
 import org.apache.kafka.streams.state.*;
@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController @RequestMapping("/api/analytics")
 public class AnalyticsController {
+    public record WindowStats(long start,long end,long count,BigDecimal total) { }
     private final StreamsBuilderFactoryBean factory;
     public AnalyticsController(StreamsBuilderFactoryBean factory) { this.factory=factory; }
     @GetMapping("/windows") public ResponseEntity<?> windows() {

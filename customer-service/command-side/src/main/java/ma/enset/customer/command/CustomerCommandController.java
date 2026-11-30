@@ -3,7 +3,8 @@ package ma.enset.customer.command;
 import java.util.Map;
 import java.util.UUID;
 import jakarta.validation.Valid;
-import ma.enset.contracts.CustomerMessages.*;
+import jakarta.validation.constraints.*;
+import ma.enset.customer.command.CustomerCommands.*;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/customers")
 public class CustomerCommandController {
+    public record CustomerInput(@NotBlank String name,@NotBlank String address,@NotBlank @Email String email,@NotBlank String phone) { }
     private final CommandGateway commands;
     public CustomerCommandController(CommandGateway commands) { this.commands = commands; }
     @PostMapping @ResponseStatus(HttpStatus.CREATED)

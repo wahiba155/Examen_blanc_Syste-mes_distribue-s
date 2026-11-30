@@ -6,6 +6,7 @@ import java.util.concurrent.TimeUnit;
 import ma.enset.contracts.CustomerMessages.*;
 import ma.enset.contracts.InventoryMessages.*;
 import ma.enset.contracts.OrderMessages.*;
+import ma.enset.order.command.OrderCommands.*;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.axonframework.eventsourcing.eventstore.EventStore;
 import org.axonframework.queryhandling.QueryGateway;

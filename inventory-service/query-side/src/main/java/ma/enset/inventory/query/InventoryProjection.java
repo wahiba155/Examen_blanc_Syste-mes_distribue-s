@@ -28,9 +28,9 @@ public class InventoryProjection {
         else if (p.status==ProductStatus.OUT_OF_STOCK && p.stockQuantity>0) p.status=ProductStatus.AVAILABLE;
         products.save(p);
     }
-    @QueryHandler public List<CategoryView> handle(GetCategories q) { return categories.findAll().stream().map(c -> new CategoryView(c.id,c.name,c.description)).toList(); }
+    @QueryHandler public CategoryList handle(GetCategories q) { return new CategoryList(categories.findAll().stream().map(c -> new CategoryView(c.id,c.name,c.description)).toList()); }
     @QueryHandler public CategoryView handle(GetCategory q) { return categories.findById(q.id()).map(c -> new CategoryView(c.id,c.name,c.description)).orElse(null); }
-    @QueryHandler public List<ProductView> handle(GetProducts q) { return products.findAll().stream().map(this::view).toList(); }
+    @QueryHandler public ProductList handle(GetProducts q) { return new ProductList(products.findAll().stream().map(this::view).toList()); }
     @QueryHandler public ProductView handle(GetProduct q) { return products.findById(q.id()).map(this::view).orElse(null); }
     private ProductView view(ProductEntity p) { return new ProductView(p.id,p.name,p.price,p.stockQuantity,p.status,p.categoryId); }
 }

@@ -1,6 +1,7 @@
 package ma.enset.inventory.command;
 
 import ma.enset.contracts.InventoryMessages.*;
+import ma.enset.inventory.command.InventoryCommands.*;
 import org.axonframework.commandhandling.CommandHandler;
 import org.axonframework.eventsourcing.EventSourcingHandler;
 import org.axonframework.modelling.command.AggregateIdentifier;

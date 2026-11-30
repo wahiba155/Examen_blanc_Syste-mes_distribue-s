@@ -2,6 +2,7 @@ package ma.enset.inventory.command;
 
 import java.math.BigDecimal;
 import ma.enset.contracts.InventoryMessages.*;
+import ma.enset.inventory.command.InventoryCommands.*;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.axonframework.eventsourcing.eventstore.EventStore;
 import org.axonframework.queryhandling.QueryGateway;

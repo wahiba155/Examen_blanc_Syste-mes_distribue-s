@@ -1,14 +1,21 @@
 package ma.enset.order.command;
 
 import java.util.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import ma.enset.contracts.OrderMessages.*;
+import ma.enset.order.command.OrderCommands.*;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController @RequestMapping("/api/orders")
 public class OrderCommandController {
+    public record OrderInput(@NotBlank String customerId,@NotNull @FutureOrPresent LocalDate deliveryDate,@NotBlank String deliveryAddress) { }
+    public record ItemInput(@NotBlank String productId,@Min(1) int quantity,@NotNull @DecimalMin("0") @DecimalMax("1") @Digits(integer=1,fraction=6) BigDecimal discount) { }
+    public record StatusInput(@NotNull OrderStatus status) { }
     private final CommandGateway commands;
     public OrderCommandController(CommandGateway commands) { this.commands=commands; }
     @PostMapping @ResponseStatus(HttpStatus.CREATED)

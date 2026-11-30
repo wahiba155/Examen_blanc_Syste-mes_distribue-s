@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import ma.enset.contracts.InventoryMessages.*;
+import ma.enset.inventory.command.InventoryCommands.*;
 import org.axonframework.commandhandling.CommandHandler;
 import org.axonframework.eventsourcing.EventSourcingHandler;
 import org.axonframework.modelling.command.AggregateIdentifier;
@@ -44,6 +45,7 @@ public class ProductAggregate {
     }
     private static void check(String name, BigDecimal price, int stock, ProductStatus status, String category, QueryGateway queries) {
         if (name==null || name.isBlank() || price==null || price.signum()<=0 || stock<0 || status==null) throw new IllegalArgumentException("Nom, prix, stock ou état invalide");
+        if (price.stripTrailingZeros().scale()>2 || price.precision()-price.scale()>17) throw new IllegalArgumentException("Prix limité à 17 chiffres entiers et deux décimales");
         var found=queries.query(new GetCategory(category),CategoryView.class).orTimeout(10,TimeUnit.SECONDS).join();
         if (found==null) throw new IllegalArgumentException("Catégorie inexistante");
     }

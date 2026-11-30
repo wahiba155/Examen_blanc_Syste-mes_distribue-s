@@ -19,7 +19,7 @@ $started=@()
 function Start-App($module,$name,$port,$profile='default') {
     $jar=Join-Path $root "$module/target/$name-1.0.0.jar"
     if (-not (Test-Path $jar)) { throw "JAR absent : $jar. Compiler avec mvnw.cmd package." }
-    $p=Start-Process -FilePath $java -ArgumentList @('-Xms64m','-Xmx256m','-XX:ActiveProcessorCount=2','-jar',('"'+$jar+'"'),"--spring.profiles.active=$profile") -WorkingDirectory $root -PassThru -RedirectStandardOutput ".local/logs/$name.log" -RedirectStandardError ".local/logs/$name.err"
+    $p=Start-Process -FilePath $java -ArgumentList @('-Xms64m','-Xmx256m','-XX:ActiveProcessorCount=2','-Dstdout.encoding=UTF-8','-Dstderr.encoding=UTF-8','-jar',('"'+$jar+'"'),"--spring.profiles.active=$profile") -WorkingDirectory $root -PassThru -RedirectStandardOutput ".local/logs/$name.log" -RedirectStandardError ".local/logs/$name.err"
     $script:started += $p.Id
     $script:started | ConvertTo-Json | Set-Content '.local/app-pids.json'
     $ready=$false

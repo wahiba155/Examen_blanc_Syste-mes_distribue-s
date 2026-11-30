@@ -1,9 +1,12 @@
 $root=Split-Path $PSScriptRoot -Parent
 $pidFile=Join-Path $root '.local/app-pids.json'
 if (Test-Path $pidFile) {
-    Get-Content $pidFile -Raw | ConvertFrom-Json | ForEach-Object {
-        $process=Get-Process -Id $_ -ErrorAction SilentlyContinue
-        if ($process -and $process.ProcessName -eq 'java') { Stop-Process -Id $_ }
+    $ids=Get-Content $pidFile -Raw | ConvertFrom-Json
+    foreach ($id in $ids) {
+        $process=Get-CimInstance Win32_Process -Filter "ProcessId=$id" -ErrorAction SilentlyContinue
+        if ($process -and $process.Name -eq 'java.exe' -and $process.CommandLine.Contains($root) -and $process.CommandLine.Contains('-1.0.0.jar')) {
+            Stop-Process -Id $id -ErrorAction SilentlyContinue
+        }
     }
     Remove-Item $pidFile
 }
