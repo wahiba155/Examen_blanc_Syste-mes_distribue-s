@@ -1,0 +1,30 @@
+import { Component, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Api, Customer, Product, Order, OrderStatus, Feedback, labels } from './api';
+@Component({imports:[FormsModule,CommonModule],template:`
+<div class="page-title"><div><p class="eyebrow">ORDER SERVICE</p><h1>Commandes</h1><p class="muted">Créer une commande, ajouter ses lignes puis l'activer.</p></div><button class="secondary" (click)="load()">Actualiser</button></div>
+@if(message()){<p class="notice" [class.error]="failed()" role="status">{{message()}}</p>}
+<div class="split"><section class="card"><h2>Nouvelle commande</h2><form #of="ngForm" (ngSubmit)="create()"><label>Client<select name="customer" [(ngModel)]="draft.customerId" required><option value="" disabled>Choisir un client</option>@for(c of customers();track c.id){<option [value]="c.id">{{c.name}}</option>}</select></label><label>Date de livraison<input name="deliveryDate" type="date" [(ngModel)]="draft.deliveryDate" [min]="today" required></label><label>Adresse de livraison<input name="deliveryAddress" [(ngModel)]="draft.deliveryAddress" required></label><button [disabled]="of.invalid || busy()">Créer la commande</button></form></section>
+<section class="card table-wrap"><h2>Liste des commandes <span class="counter">{{orders().length}}</span></h2><table><thead><tr><th>Commande / client</th><th>État</th><th>Total</th><th></th></tr></thead><tbody>@for(o of orders();track o.id){<tr [class.selected]="selected()?.id===o.id"><td><strong [title]="o.id">{{o.id|slice:0:12}}</strong><small>{{customerName(o.customerId)}} · {{o.orderDate|date:'dd/MM/yyyy'}}</small></td><td><span class="badge">{{labels[o.status]}}</span></td><td>{{o.total|number:'1.2-2'}} MAD</td><td><button class="secondary" (click)="select(o)">Détails</button></td></tr>}@empty{<tr><td colspan="4">Aucune commande.</td></tr>}</tbody></table></section></div>
+@if(selected();as o){<section class="card details"><div class="page-title"><div><h2>Détails de la commande</h2><p class="muted">{{o.id}} · Livraison le {{o.deliveryDate|date:'dd/MM/yyyy'}} · {{o.deliveryAddress}}</p></div><strong class="total">{{o.total|number:'1.2-2'}} MAD</strong></div>
+<table><thead><tr><th>Produit</th><th>Quantité</th><th>Prix unitaire</th><th>Remise</th><th>Montant</th></tr></thead><tbody>@for(i of o.items;track i.id){<tr><td>{{productName(i.productId)}}</td><td>{{i.quantity}}</td><td>{{i.unitPrice|number:'1.2-2'}}</td><td>{{i.discount*100|number:'1.0-2'}} %</td><td>{{i.quantity*i.unitPrice*(1-i.discount)|number:'1.2-2'}} MAD</td></tr>}@empty{<tr><td colspan="5">Ajoutez une première ligne.</td></tr>}</tbody></table>
+@if(o.status==='CREATED'){<form class="inline-form" #lf="ngForm" (ngSubmit)="addItem(o)"><label>Produit<select name="product" [(ngModel)]="line.productId" required><option value="" disabled>Choisir</option>@for(p of products();track p.id){<option [value]="p.id">{{p.name}} (stock : {{p.stockQuantity}})</option>}</select></label><label>Quantité<input name="quantity" type="number" [(ngModel)]="line.quantity" min="1" step="1" required></label><label>Remise (%)<input name="discount" type="number" [(ngModel)]="line.discountPercent" min="0" max="100" step="0.01" required></label><button [disabled]="lf.invalid || busy()">Ajouter la ligne</button></form>}
+<div class="actions status-actions"><span>État : <strong>{{labels[o.status]}}</strong></span>@for(s of nextStatuses(o.status);track s){<button [class.secondary]="s==='ABANDONED'" [disabled]="busy()" (click)="changeStatus(o,s)">{{labels[s]}}</button>}</div></section>}
+`})
+export class OrdersPage extends Feedback {
+  private api=inject(Api); labels=labels; today=new Date().toISOString().slice(0,10);
+  customers=signal<Customer[]>([]);products=signal<Product[]>([]);orders=signal<Order[]>([]);selected=signal<Order|null>(null);busy=signal(false);
+  draft={customerId:'',deliveryDate:'',deliveryAddress:''};line={productId:'',quantity:1,discountPercent:0};
+  constructor(){super();this.load();}
+  customerName(id:string){return this.customers().find(c=>c.id===id)?.name||id;}
+  productName(id:string){return this.products().find(p=>p.id===id)?.name||id;}
+  load(){this.api.get<Customer[]>('customers').subscribe({next:r=>this.customers.set(r),error:e=>this.error(e)});this.api.get<Product[]>('products').subscribe({next:r=>this.products.set(r),error:e=>this.error(e)});this.api.get<Order[]>('orders').subscribe({next:r=>this.setOrders(r),error:e=>this.error(e)});}
+  setOrders(r:Order[]){this.orders.set(r);const id=this.selected()?.id;if(id)this.selected.set(r.find(o=>o.id===id)||null);}
+  select(o:Order){this.selected.set(o);}
+  refresh(id?:string){this.api.refresh<Order[]>('orders').subscribe(r=>{this.setOrders(r);if(id)this.selected.set(r.find(o=>o.id===id)||null);});this.api.get<Product[]>('products').subscribe(r=>this.products.set(r));}
+  create(){this.busy.set(true);this.api.post('orders',this.draft).subscribe({next:r=>{this.busy.set(false);this.ok('Commande créée. Ajoutez ses lignes dans les détails.');this.refresh(r.id);},error:e=>{this.busy.set(false);this.error(e);}});}
+  addItem(o:Order){this.busy.set(true);this.api.post('orders/'+o.id+'/items',{productId:this.line.productId,quantity:this.line.quantity,discount:this.line.discountPercent/100}).subscribe({next:()=>{this.busy.set(false);this.ok();this.refresh();},error:e=>{this.busy.set(false);this.error(e);}});}
+  changeStatus(o:Order,status:OrderStatus){this.busy.set(true);this.api.put('orders/'+o.id+'/status',{status}).subscribe({next:()=>{this.busy.set(false);this.ok('Statut mis à jour. À l’activation, le stock est réservé et la commande est comptabilisée une fois.');this.refresh();},error:e=>{this.busy.set(false);this.error(e);}});}
+  nextStatuses(s:OrderStatus):OrderStatus[]{return ({CREATED:['ACTIVATED','ABANDONED'],ACTIVATED:['PREPARING'],PREPARING:['SHIPPED'],SHIPPED:['DELIVERED'],DELIVERED:[],ABANDONED:[]} as Record<OrderStatus,OrderStatus[]>)[s];}
+}
