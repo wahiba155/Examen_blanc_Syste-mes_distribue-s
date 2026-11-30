@@ -1,0 +1,10 @@
+.git
+.local
+.env*
+**/target
+**/node_modules
+**/dist
+**/.angular
+docs
+*.pdf
+frontend/node_modules

@@ -1,0 +1,43 @@
+classDiagram
+    class Customer {
+        String id
+        String name
+        String address
+        String email
+        String phone
+    }
+    class Category {
+        String id
+        String name
+        String description
+    }
+    class Product {
+        String id
+        String name
+        BigDecimal price
+        int stockQuantity
+        ProductStatus status
+        String categoryId
+    }
+    class Order {
+        String id
+        String customerId
+        Instant orderDate
+        LocalDate deliveryDate
+        String deliveryAddress
+        OrderStatus status
+    }
+    class OrderItem {
+        String id
+        String productId
+        int quantity
+        BigDecimal unitPrice
+        BigDecimal discount
+    }
+    Customer "1" --> "0..*" Order : customerId (interservice)
+    Category "1" --> "0..*" Product : categoryId (local)
+    Order "1" *-- "1..*" OrderItem : lignes
+    Product "1" <-- "0..*" OrderItem : productId (interservice)
+    note for Product "AVAILABLE<br/>OUT_OF_STOCK<br/>IN_PRODUCTION<br/>ABANDONED"
+    note for Order "CREATED / ACTIVATED<br/>ABANDONED / PREPARING<br/>SHIPPED / DELIVERED"
+    note for OrderItem "discount : taux entre 0 et 1"
