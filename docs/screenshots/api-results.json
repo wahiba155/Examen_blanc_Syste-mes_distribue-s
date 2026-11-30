@@ -1,0 +1,217 @@
+{
+  "executedAt": "2026-11-30T11:25:32.118173+00:00",
+  "baseUrl": "http://localhost:8080",
+  "success": true,
+  "tests": [
+    {
+      "test": "JWT : mot de passe incorrect refusé (401)",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "JWT : authentification réussie, token Bearer",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Gateway : accès sans token refusé (401)",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Gateway : token invalide refusé (401)",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Sécurité directe : port 8082 protégé sans JWT",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Sécurité directe : port 8083 protégé sans JWT",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Sécurité directe : port 8084 protégé sans JWT",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Sécurité directe : port 8085 protégé sans JWT",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Sécurité directe : port 8086 protégé sans JWT",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Sécurité directe : port 8087 protégé sans JWT",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Sécurité directe : port 8088 protégé sans JWT",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Customer : commande → événement → projection MySQL",
+      "success": true,
+      "details": {
+        "id": "a958afe7-e6b5-4a22-add8-c448a67735b1",
+        "name": "Client test d5fc8e95",
+        "address": "Mohammedia",
+        "email": "d5fc8e95@example.test",
+        "phone": "0600000099"
+      }
+    },
+    {
+      "test": "Customer : modification projetée",
+      "success": true,
+      "details": {
+        "id": "a958afe7-e6b5-4a22-add8-c448a67735b1",
+        "name": "Client test d5fc8e95",
+        "address": "Casablanca",
+        "email": "d5fc8e95@example.test",
+        "phone": "0600000099"
+      }
+    },
+    {
+      "test": "Inventory : catégorie, création et modification produit",
+      "success": true,
+      "details": {
+        "id": "23b27fe3-aefb-4004-a77e-ff9c89975b26",
+        "name": "Produit A modifié d5fc8e95",
+        "price": 100.0,
+        "stockQuantity": 20,
+        "status": "AVAILABLE",
+        "categoryId": "8d67b96d-78bf-4f62-a072-fd7f7e9a8578"
+      }
+    },
+    {
+      "test": "Inventory : prix, catégorie existante et stock négatif contrôlés",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Inventory : gestion des états du produit",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Inventory : rupture puis réapprovisionnement",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Order : client, produit, quantité, remise et commande vide contrôlés",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Order : deux lignes et total BigDecimal = 361.50",
+      "success": true,
+      "details": {
+        "id": "bf63e2cb-3db2-4195-b995-4d56db494bf2",
+        "customerId": "a958afe7-e6b5-4a22-add8-c448a67735b1",
+        "orderDate": "2026-11-30T11:25:22.939833Z",
+        "deliveryDate": "2026-12-07",
+        "deliveryAddress": "ENSET Mohammedia",
+        "status": "CREATED",
+        "items": [
+          {
+            "id": "9204871c-d2de-4d97-9a7e-a19ebdf330d0",
+            "productId": "23b27fe3-aefb-4004-a77e-ff9c89975b26",
+            "quantity": 2,
+            "unitPrice": 100.0,
+            "discount": 0.1
+          },
+          {
+            "id": "c0c29a81-d0af-4da0-9486-25c3b34da2a2",
+            "productId": "11a1cf0c-b5ba-44b9-8f17-abc6640a4a08",
+            "quantity": 3,
+            "unitPrice": 60.5,
+            "discount": 0.0
+          }
+        ],
+        "total": 361.5
+      }
+    },
+    {
+      "test": "Order : activation répétée idempotente, stock décrémenté une seule fois",
+      "success": true,
+      "details": {
+        "id": "bf63e2cb-3db2-4195-b995-4d56db494bf2",
+        "customerId": "a958afe7-e6b5-4a22-add8-c448a67735b1",
+        "orderDate": "2026-11-30T11:25:22.939833Z",
+        "deliveryDate": "2026-12-07",
+        "deliveryAddress": "ENSET Mohammedia",
+        "status": "ACTIVATED",
+        "items": [
+          {
+            "id": "9204871c-d2de-4d97-9a7e-a19ebdf330d0",
+            "productId": "23b27fe3-aefb-4004-a77e-ff9c89975b26",
+            "quantity": 2,
+            "unitPrice": 100.0,
+            "discount": 0.1
+          },
+          {
+            "id": "c0c29a81-d0af-4da0-9486-25c3b34da2a2",
+            "productId": "11a1cf0c-b5ba-44b9-8f17-abc6640a4a08",
+            "quantity": 3,
+            "unitPrice": 60.5,
+            "discount": 0.0
+          }
+        ],
+        "total": 361.5
+      }
+    },
+    {
+      "test": "Order : cycle de livraison et transitions interdites",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Order : stock insuffisant refusé à l’activation",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Order : compensation du premier produit si le second manque",
+      "success": true,
+      "details": null
+    },
+    {
+      "test": "Kafka Streams : trois activations dans une même fenêtre de 5 s",
+      "success": true,
+      "details": {
+        "windowStart": 1796037930000,
+        "elapsedMs": 449,
+        "orderIds": [
+          "09a25009-d6da-42dd-b6d8-34c2af9d6aac",
+          "10177ce2-5f77-42c8-8d1c-f21c5707475a",
+          "a76990dd-f809-4134-9884-0a83ba420bc5"
+        ]
+      }
+    },
+    {
+      "test": "Kafka Streams : fenêtre fixe, nombre=3 et total=481.50",
+      "success": true,
+      "details": {
+        "start": 1796037930000,
+        "end": 1796037935000,
+        "count": 3,
+        "total": 481.5
+      }
+    },
+    {
+      "test": "Kafka Streams : aucun double comptage après changement de statut",
+      "success": true,
+      "details": null
+    }
+  ]
+}

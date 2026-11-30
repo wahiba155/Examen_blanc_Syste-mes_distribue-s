@@ -1,0 +1,21 @@
+{
+  "executedAt": "2026-11-30T11:33:07.900657+00:00",
+  "eurekaApplicationsUP": [
+    "ANALYTICS-SERVICE",
+    "AUTH-SERVICE",
+    "CONFIG-SERVICE",
+    "CUSTOMER-COMMAND",
+    "CUSTOMER-QUERY",
+    "GATEWAY-SERVICE",
+    "INVENTORY-COMMAND",
+    "INVENTORY-QUERY",
+    "ORDER-COMMAND",
+    "ORDER-QUERY"
+  ],
+  "configEndpoint": "GET /customer-query/default",
+  "configPropertySources": [
+    "file:/C:/Users/mouss/Documents/Wahiba/ENSET/Examen_blanc/config-repo/customer-query.yml",
+    "file:/C:/Users/mouss/Documents/Wahiba/ENSET/Examen_blanc/config-repo/application.yml"
+  ],
+  "gatewayHealth": "UP"
+}

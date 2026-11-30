@@ -1,0 +1,7 @@
+﻿__consumer_offsets
+__transaction_state
+order-activated
+order-analytics-v1-KSTREAM-REPARTITION-0000000004-repartition
+order-analytics-v1-order-windows-changelog
+order-analytics-v1-order-windows-repartition
+order-analytics-v1-seen-orders-changelog

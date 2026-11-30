@@ -1,0 +1,1 @@
+TEST Kafka REUSSI : événement réel orderId=order-demo-1 répété à offset=6 et consommé. Fenêtre=1796036150000, avant=Totals[count=2, total=1140.00], après=Totals[count=2, total=1140.00]. Aucun double comptage.

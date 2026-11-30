@@ -39,6 +39,7 @@ arrow('M953 435 H985 V967 H965');
 box(690,1030,275,90,'Kafka Broker :9092',['Topic order-activated','OrderActivated → OrderSale']);
 arrow('M985 967 V1075 H965');
 box(355,1030,285,120,'Analytics Service :8088',['Kafka Streams / EOS v2','Dédoublonnage orderId','Tumbling Window = 5 s']);
+arrow('M355 240 H325 V325 H15 V1005 H495 V1030','GET /api/analytics/windows + JWT',150,996,true);
 arrow('M690 1075 H640');
 box(35,1030,270,120,'Stores persistants',['seen-orders / order-windows','Restauration par changelogs','Consultation REST via Gateway']);
 arrow('M355 1090 H305');

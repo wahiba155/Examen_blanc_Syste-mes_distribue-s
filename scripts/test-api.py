@@ -17,6 +17,9 @@ OUT.mkdir(parents=True,exist_ok=True)
 results=[]
 token=''
 
+class ApiFailure(AssertionError):
+    def __init__(self,status,message): super().__init__(message); self.status=status
+
 def call(method,path,data=None,expected=200,auth=True,base=BASE):
     headers={'Content-Type':'application/json'}
     if auth and token: headers['Authorization']='Bearer '+token
@@ -26,7 +29,7 @@ def call(method,path,data=None,expected=200,auth=True,base=BASE):
     except HTTPError as error:
         status=error.code; body=error.read().decode()
     parsed=json.loads(body) if body else None
-    if status!=expected: raise AssertionError(f'{method} {path}: attendu {expected}, obtenu {status}: {body[:800]}')
+    if status!=expected: raise ApiFailure(status,f'{method} {path}: attendu {expected}, obtenu {status}: {body[:800]}')
     return parsed
 
 def check(name,condition,details=None):
@@ -38,7 +41,10 @@ def eventually(path,predicate):
     deadline=time.monotonic()+35
     last=None
     while time.monotonic()<deadline:
-        last=call('GET',path)
+        try: last=call('GET',path)
+        except ApiFailure as error:
+            if error.status not in (404,503): raise
+            time.sleep(.25); continue
         if predicate(last): return last
         time.sleep(.25)
     raise AssertionError(f'Projection non convergée : {path} : {last}')
@@ -85,8 +91,10 @@ def main():
     row=eventually('/api/products/'+pid,lambda p:p['name']==product['name'])
     check('Inventory : catégorie, création et modification produit',True,row)
     call('POST','/api/products',{**product,'price':-1},400)
+    call('PUT','/api/products/'+pid,{**product,'price':100.001},400)
     call('POST','/api/products',{**product,'categoryId':'missing'},409)
     call('PUT','/api/products/'+pid+'/stock',{'quantity':-1},400)
+    call('PUT','/api/products/'+pid+'/stock',{'quantity':15.5},400)
     check('Inventory : prix, catégorie existante et stock négatif contrôlés',True)
     for status in ['IN_PRODUCTION','ABANDONED','AVAILABLE']:
         call('PUT','/api/products/'+pid,{**product,'status':status})
@@ -105,7 +113,9 @@ def main():
     call('PUT','/api/orders/'+oid+'/status',{'status':'ACTIVATED'},409)
     call('POST','/api/orders/'+oid+'/items',{'productId':'missing','quantity':1,'discount':0},409)
     call('POST','/api/orders/'+oid+'/items',{'productId':pid,'quantity':0,'discount':0},400)
+    call('POST','/api/orders/'+oid+'/items',{'productId':pid,'quantity':1.5,'discount':0},400)
     call('POST','/api/orders/'+oid+'/items',{'productId':pid,'quantity':1,'discount':1.1},400)
+    call('POST','/api/orders/'+oid+'/items',{'productId':pid,'quantity':1,'discount':.1234567},400)
     check('Order : client, produit, quantité, remise et commande vide contrôlés',True)
     call('POST','/api/orders/'+oid+'/items',{'productId':pid,'quantity':2,'discount':.1},201)
     call('POST','/api/orders/'+oid+'/items',{'productId':pid2,'quantity':3,'discount':0},201)

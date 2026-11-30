@@ -1,0 +1,3 @@
+Commande : docker compose ps
+Code de sortie : 1
+error during connect: in the default daemon configuration on Windows, the docker client must be run with elevated privileges to connect: Get "http://%2F%2F.%2Fpipe%2Fdocker_engine/v1.51/containers/json?filters=%7B%22label%22%3A%7B%22com.docker.compose.config-hash%22%3Atrue%2C%22com.docker.compose.oneoff%3DFalse%22%3Atrue%2C%22com.docker.compose.project%3Ddistributed-order-system%22%3Atrue%7D%7D": open //./pipe/docker_engine: Le fichier spécifié est introuvable.

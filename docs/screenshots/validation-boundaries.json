@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "tests": [
+    {
+      "test": "Stock fractionnaire",
+      "status": 400,
+      "success": true
+    },
+    {
+      "test": "Quantité de ligne fractionnaire",
+      "status": 400,
+      "success": true
+    },
+    {
+      "test": "Prix à plus de deux décimales",
+      "status": 400,
+      "success": true
+    },
+    {
+      "test": "Remise à plus de six décimales",
+      "status": 400,
+      "success": true
+    }
+  ],
+  "stockUnchanged": true
+}

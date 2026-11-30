@@ -1,0 +1,16 @@
+
+> distributed-order-frontend@1.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-BTVW7AI3.js    | main          | 329.04 kB |                85.71 kB
+styles-ATK6WERH.css | styles        |   4.28 kB |                 1.28 kB
+
+                    | Initial total | 333.33 kB |                86.99 kB
+
+Application bundle generation complete. [9.852 seconds] - 2026-11-30T11:29:16.313Z
+
+Output location: C:\Users\mouss\Documents\Wahiba\ENSET\Examen_blanc\frontend\dist\frontend
+

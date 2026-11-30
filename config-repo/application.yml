@@ -13,6 +13,9 @@ management:
     health:
       show-details: never
 spring:
+  jackson:
+    deserialization:
+      accept-float-as-int: false
   security:
     oauth2:
       resourceserver:

@@ -1,0 +1,15 @@
+{
+  "window": {
+    "start": 1796037930000,
+    "end": 1796037935000,
+    "count": 3,
+    "total": 481.5
+  },
+  "orders": [
+    "09a25009-d6da-42dd-b6d8-34c2af9d6aac",
+    "10177ce2-5f77-42c8-8d1c-f21c5707475a",
+    "a76990dd-f809-4134-9884-0a83ba420bc5"
+  ],
+  "expectedTotal": "481.50",
+  "expectedCount": 3
+}

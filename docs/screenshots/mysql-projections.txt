@@ -1,0 +1,16 @@
+Consultation SQL reelle, en lecture seule - 2026-11-30T11:33:07.434519+00:00
+Les comptages incluent les donnees dev et les essais REST et Angular.
+mysql_version
+26.7.0
+projection	rows_count
+customers	8
+categories	6
+products	9
+orders	15
+order_items	28
+processor_name	segment	token_type
+__config	0	org.axonframework.eventhandling.tokenstore.ConfigToken
+customer-projection	0	org.axonframework.eventhandling.GlobalSequenceTrackingToken
+processor_name	segment	token_type
+__config	0	org.axonframework.eventhandling.tokenstore.ConfigToken
+order-sales	0	org.axonframework.eventhandling.GlobalSequenceTrackingToken

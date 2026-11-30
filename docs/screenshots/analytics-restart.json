@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "test": "Dédoublonnage d’un événement réel et restauration du store après redémarrage",
+  "window": {
+    "start": 1796036830000,
+    "end": 1796036835000,
+    "count": 3,
+    "total": 481.5
+  }
+}

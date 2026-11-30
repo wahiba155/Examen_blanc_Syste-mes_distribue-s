@@ -1,0 +1,95 @@
+{
+  "status": "UP",
+  "groups": [
+    "liveness",
+    "readiness"
+  ],
+  "components": {
+    "cluster": {
+      "status": "UP"
+    },
+    "command": {
+      "status": "UP",
+      "details": {
+        "20768@Mon-PC.12d52c10-127a-47c1-916b-865f10c071c3.waitingCommands": 0,
+        "20768@Mon-PC.12d52c10-127a-47c1-916b-865f10c071c3.permits": 4998,
+        "22452@Mon-PC.d24fd5e8-2b8d-4fbc-89e6-ccef684711cd.waitingCommands": 0,
+        "22452@Mon-PC.d24fd5e8-2b8d-4fbc-89e6-ccef684711cd.permits": 4959,
+        "13540@Mon-PC.56a2dc74-8bc6-4311-ac8c-1350033b3680.waitingCommands": 0,
+        "13540@Mon-PC.56a2dc74-8bc6-4311-ac8c-1350033b3680.permits": 4966
+      }
+    },
+    "db": {
+      "status": "UP",
+      "details": {
+        "database": "H2",
+        "validationQuery": "isValid()"
+      }
+    },
+    "diskSpace": {
+      "status": "UP",
+      "details": {
+        "C:\\": {
+          "total": 201843535872,
+          "warnThreshold": 5368709120,
+          "threshold": 536870912,
+          "free": 47982563328,
+          "name": "[default-EVENT-event, ROOT, replication-logs, default-SNAPSHOT-snapshot]",
+          "path": "C:\\"
+        }
+      }
+    },
+    "endpoint": {
+      "status": "UP"
+    },
+    "license": {
+      "status": "UP"
+    },
+    "livenessState": {
+      "status": "UP"
+    },
+    "localEventStore": {
+      "status": "UP",
+      "details": {
+        "default.lastEvent": 138,
+        "default.lastSnapshot": -1,
+        "default.waitingEventTransactions": 0,
+        "default.waitingSnapshotTransactions": 0
+      }
+    },
+    "ping": {
+      "status": "UP"
+    },
+    "query": {
+      "status": "UP",
+      "details": {
+        "6620@Mon-PC.67142a62-abb5-4421-b611-ccda5c4162cd.waitingQueries": 0,
+        "6620@Mon-PC.67142a62-abb5-4421-b611-ccda5c4162cd.permits": 4871,
+        "7188@Mon-PC.6d136347-d561-46e3-8aaf-af9c6705b33a.waitingQueries": 0,
+        "7188@Mon-PC.6d136347-d561-46e3-8aaf-af9c6705b33a.permits": 4613,
+        "1856@Mon-PC.bcd22e83-01c9-43c8-aa29-91fa187892d7.waitingQueries": 0,
+        "1856@Mon-PC.bcd22e83-01c9-43c8-aa29-91fa187892d7.permits": 4904
+      }
+    },
+    "raft": {
+      "status": "UP",
+      "details": {
+        "_admin.leader": "localhost",
+        "default.leader": "localhost"
+      }
+    },
+    "readinessState": {
+      "status": "UP"
+    },
+    "replicationReadinessIndicator": {
+      "status": "UP"
+    },
+    "ssl": {
+      "status": "UP",
+      "details": {
+        "validChains": [],
+        "invalidChains": []
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "executedAt": "2026-11-30T11:30:47.433Z",
+  "checks": [
+    "Création d’une catégorie depuis Angular",
+    "Création d’un produit depuis Angular",
+    "Modification du prix produit depuis Angular",
+    "Mise à jour du stock depuis Angular",
+    "Création d’une commande depuis Angular",
+    "Deux lignes, remise de 13,37 % et total exact de 293,43 MAD",
+    "Activation de la commande et réservation du stock depuis Angular"
+  ],
+  "categoryId": "53f7e989-098a-437b-953e-f111f2517478",
+  "productId": "c4eb60e4-0956-4df9-be88-bfd80f4f3145",
+  "orderId": "379a3caf-553e-4c5c-9f8a-73e41116f843",
+  "total": 293.43,
+  "pageErrors": []
+}

@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "test": "Redémarrage Customer Command sans duplication, puis modification après relecture du journal Axon",
+  "customerCountBefore": 7,
+  "customerCountAfter": 7,
+  "axonLastTokenBefore": 72,
+  "axonLastTokenAfter": 74,
+  "projectionUpdated": true,
+  "demoDataRestored": true
+}

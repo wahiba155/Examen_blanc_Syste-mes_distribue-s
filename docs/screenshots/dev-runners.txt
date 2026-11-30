@@ -1,0 +1,10 @@
+Extraits reels des CommandLineRunner sous profil dev (identifiants stables).
+
+customer-command
+DEV Customer : 3 clients préparés par commandes Axon, identifiants stables.
+
+inventory-command
+DEV Inventory : 2 catégories et 3 produits préparés par commandes Axon.
+
+order-command
+DEV Order : 2 commandes activées, 2 lignes chacune, total attendu 570.00 par commande.

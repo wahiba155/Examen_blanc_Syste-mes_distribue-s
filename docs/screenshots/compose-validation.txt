@@ -1,0 +1,20 @@
+Docker Compose version v2.39.4
+Commande : docker compose config --quiet
+Code de sortie : 0
+
+Services définis :
+discovery-service
+config-service
+auth-service
+kafka
+mysql
+axonserver
+order-query
+customer-query
+customer-command
+inventory-query
+inventory-command
+order-command
+analytics-service
+gateway-service
+frontend

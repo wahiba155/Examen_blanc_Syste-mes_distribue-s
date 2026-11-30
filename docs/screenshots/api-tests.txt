@@ -1,0 +1,27 @@
+OK JWT : mot de passe incorrect refusé (401)
+OK JWT : authentification réussie, token Bearer
+OK Gateway : accès sans token refusé (401)
+OK Gateway : token invalide refusé (401)
+OK Sécurité directe : port 8082 protégé sans JWT
+OK Sécurité directe : port 8083 protégé sans JWT
+OK Sécurité directe : port 8084 protégé sans JWT
+OK Sécurité directe : port 8085 protégé sans JWT
+OK Sécurité directe : port 8086 protégé sans JWT
+OK Sécurité directe : port 8087 protégé sans JWT
+OK Sécurité directe : port 8088 protégé sans JWT
+OK Customer : commande → événement → projection MySQL
+OK Customer : modification projetée
+OK Inventory : catégorie, création et modification produit
+OK Inventory : prix, catégorie existante et stock négatif contrôlés
+OK Inventory : gestion des états du produit
+OK Inventory : rupture puis réapprovisionnement
+OK Order : client, produit, quantité, remise et commande vide contrôlés
+OK Order : deux lignes et total BigDecimal = 361.50
+OK Order : activation répétée idempotente, stock décrémenté une seule fois
+OK Order : cycle de livraison et transitions interdites
+OK Order : stock insuffisant refusé à l’activation
+OK Order : compensation du premier produit si le second manque
+OK Kafka Streams : trois activations dans une même fenêtre de 5 s
+OK Kafka Streams : fenêtre fixe, nombre=3 et total=481.50
+OK Kafka Streams : aucun double comptage après changement de statut
+26 vérifications réussies. Résultats : docs/screenshots/api-results.json

@@ -24,7 +24,7 @@ export class OrdersPage extends Feedback {
   select(o:Order){this.selected.set(o);}
   refresh(id?:string){this.api.refresh<Order[]>('orders').subscribe(r=>{this.setOrders(r);if(id)this.selected.set(r.find(o=>o.id===id)||null);});this.api.get<Product[]>('products').subscribe(r=>this.products.set(r));}
   create(){this.busy.set(true);this.api.post('orders',this.draft).subscribe({next:r=>{this.busy.set(false);this.ok('Commande créée. Ajoutez ses lignes dans les détails.');this.refresh(r.id);},error:e=>{this.busy.set(false);this.error(e);}});}
-  addItem(o:Order){this.busy.set(true);this.api.post('orders/'+o.id+'/items',{productId:this.line.productId,quantity:this.line.quantity,discount:this.line.discountPercent/100}).subscribe({next:()=>{this.busy.set(false);this.ok();this.refresh();},error:e=>{this.busy.set(false);this.error(e);}});}
+  addItem(o:Order){this.busy.set(true);const discount=Number((this.line.discountPercent/100).toFixed(6));this.api.post('orders/'+o.id+'/items',{productId:this.line.productId,quantity:this.line.quantity,discount}).subscribe({next:()=>{this.busy.set(false);this.ok();this.refresh();},error:e=>{this.busy.set(false);this.error(e);}});}
   changeStatus(o:Order,status:OrderStatus){this.busy.set(true);this.api.put('orders/'+o.id+'/status',{status}).subscribe({next:()=>{this.busy.set(false);this.ok('Statut mis à jour. À l’activation, le stock est réservé et la commande est comptabilisée une fois.');this.refresh();},error:e=>{this.busy.set(false);this.error(e);}});}
   nextStatuses(s:OrderStatus):OrderStatus[]{return ({CREATED:['ACTIVATED','ABANDONED'],ACTIVATED:['PREPARING'],PREPARING:['SHIPPED'],SHIPPED:['DELIVERED'],DELIVERED:[],ABANDONED:[]} as Record<OrderStatus,OrderStatus[]>)[s];}
 }

@@ -1,0 +1,7 @@
+{
+  "axonServer": "2025.2.6",
+  "axonStatus": "UP",
+  "lastEventToken": 138,
+  "kafkaBroker": "3.9.1",
+  "execution": "Distributions Java locales, pas des conteneurs Docker"
+}
