@@ -1,0 +1,32 @@
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${AUTH_JWKS_URL:http://localhost:8081/.well-known/jwks.json}
+  kafka:
+    bootstrap-servers: ${KAFKA_SERVERS:localhost:9092}
+axon:
+  axonserver:
+    servers: ${AXON_SERVERS:localhost:8124}
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
+logging:
+  level:
+    com.netflix.discovery: WARN

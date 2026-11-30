@@ -1,0 +1,12 @@
+spring:
+  kafka:
+    streams:
+      application-id: order-analytics-v1
+      state-dir: ${STREAMS_STATE_DIR:.local/kafka-streams}
+      properties:
+        processing.guarantee: exactly_once_v2
+        num.stream.threads: 1
+        commit.interval.ms: 100
+        replication.factor: 1
+    consumer:
+      auto-offset-reset: earliest
