@@ -7,6 +7,7 @@ import java.util.concurrent.TimeUnit;
 import ma.enset.contracts.CustomerMessages.*;
 import ma.enset.contracts.InventoryMessages.*;
 import ma.enset.contracts.OrderMessages.*;
+import ma.enset.order.command.OrderCommands.*;
 import org.axonframework.commandhandling.CommandHandler;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.axonframework.eventsourcing.EventSourcingHandler;
@@ -30,6 +31,7 @@ public class OrderAggregate {
     @CommandHandler public void handle(AddOrderItem c, QueryGateway queries) {
         if (status!=OrderStatus.CREATED) throw new IllegalStateException("Seule une commande créée peut être modifiée");
         if (c.quantity()<=0 || c.discount()==null || c.discount().signum()<0 || c.discount().compareTo(BigDecimal.ONE)>0) throw new IllegalArgumentException("Quantité ou remise invalide (remise entre 0 et 1)");
+        if (c.discount().stripTrailingZeros().scale()>6) throw new IllegalArgumentException("Remise limitée à six décimales");
         if (items.stream().anyMatch(i -> i.id().equals(c.itemId()))) return;
         ProductView product=queries.query(new GetProduct(c.productId()),ProductView.class).orTimeout(10,TimeUnit.SECONDS).join();
         if (product==null) throw new IllegalArgumentException("Produit inexistant");

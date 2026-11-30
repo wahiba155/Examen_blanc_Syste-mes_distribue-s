@@ -1,8 +1,7 @@
 FROM maven:3.9.9-eclipse-temurin-21 AS build
 WORKDIR /workspace
 COPY . .
-ARG MODULE
-RUN mvn -B -ntp -pl ${MODULE} -am package -DskipTests
+RUN mvn -B -ntp package -DskipTests
 
 FROM eclipse-temurin:21-jre-jammy
 RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/* && useradd --create-home app

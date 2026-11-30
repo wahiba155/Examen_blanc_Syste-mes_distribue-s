@@ -18,7 +18,7 @@ public class CustomerProjection {
         row.id=e.id(); row.name=e.name(); row.address=e.address(); row.email=e.email(); row.phone=e.phone();
         repository.save(row);
     }
-    @QueryHandler public List<CustomerView> handle(GetCustomers q) { return repository.findAll().stream().map(this::view).toList(); }
+    @QueryHandler public CustomerList handle(GetCustomers q) { return new CustomerList(repository.findAll().stream().map(this::view).toList()); }
     @QueryHandler public CustomerView handle(GetCustomer q) { return repository.findById(q.id()).map(this::view).orElse(null); }
     private CustomerView view(CustomerEntity e) { return new CustomerView(e.id,e.name,e.address,e.email,e.phone); }
 }
