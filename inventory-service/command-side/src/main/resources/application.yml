@@ -1,0 +1,7 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: inventory-command
+  config:
+    import: configserver:${CONFIG_URL:http://localhost:8888}
