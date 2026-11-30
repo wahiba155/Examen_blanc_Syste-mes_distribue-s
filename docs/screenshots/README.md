@@ -8,4 +8,5 @@ Ce dossier contient uniquement des captures de pages réellement ouvertes et les
 - `validation-boundaries.json` : refus des quantités fractionnaires et des précisions financières invalides.
 - `maven-build.txt`, `angular-build.txt`, `technical-results.json`, `environment.txt` : compilations et diagnostics.
 - `compose-validation.txt`, `docker-runtime.txt` : configuration valide, mais moteur Docker absent.
+- `report-validation.json`, `word-layout.json` : intégrité du DOCX, format A4, figures intégrées et pagination réellement calculée dans Word (liée à l'empreinte du document).
 - Les PNG complets montrent le contexte des interfaces ; les vues `*-focus.png`, `angular-order-created.png` et `angular-analytics-windows.png` cadrent les tableaux réels pour leur lisibilité dans le rapport A4. Aucun contenu métier n'a été ajouté aux images.

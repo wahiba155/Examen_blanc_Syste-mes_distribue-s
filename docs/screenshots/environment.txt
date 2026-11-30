@@ -1,17 +1,17 @@
-Diagnostic réel — 2026-11-30T11:33:07.931411+00:00
+Diagnostic réel — 2026-11-30T11:43:37.184104+00:00
 
 Java :
 
-openjdk version "21.0.12.1" 2026-08-18 LTS
-OpenJDK Runtime Environment Microsoft-14941484 (build 21.0.12.1+1-LTS)
+openjdk version "21.0.12.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Microsoft-14941484 (build 21.0.12.1+1-LTS)
 OpenJDK 64-Bit Server VM Microsoft-14941484 (build 21.0.12.1+1-LTS, mixed mode, sharing)
 code=0
 
 Maven :
-Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
-Maven home: C:\Users\mouss\.m2\wrapper\dists\apache-maven-3.9.9\8e74001100ff70d6af083c5511fcc5ec49282d7017cde82c3698eee8fdf86698
-Java version: 21.0.12.1, vendor: Microsoft, runtime: C:\Users\mouss\.jdks\ms-21.0.12.1
-Default locale: fr_FR, platform encoding: UTF-8
+Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+Maven home: C:\Users\mouss\.m2\wrapper\dists\apache-maven-3.9.9\8e74001100ff70d6af083c5511fcc5ec49282d7017cde82c3698eee8fdf86698
+Java version: 21.0.12.1, vendor: Microsoft, runtime: C:\Users\mouss\.jdks\ms-21.0.12.1
+Default locale: fr_FR, platform encoding: UTF-8
 OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
 
 code=0

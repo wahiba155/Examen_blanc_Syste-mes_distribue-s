@@ -33,7 +33,7 @@ for label,command in commands:
     result=subprocess.run(command,cwd=root,env=env,capture_output=True)
     text+=['\n'+label+' :',result.stdout.decode('utf-8',errors='replace').strip(),result.stderr.decode('utf-8',errors='replace').strip(),f'code={result.returncode}']
 text+=['\nDocker Engine : absent ; validation Compose effectuée avec le binaire autonome.','MySQL : instance locale isolée sur 127.0.0.1:13306, schémas distincts ; installation existante conservée.']
-(out/'environment.txt').write_text('\n'.join(text),encoding='utf-8')
+(out/'environment.txt').write_text('\n'.join(text).replace('\r\n','\n').replace('\r','\n'),encoding='utf-8',newline='\n')
 
 # Vérifications de Compose sans enregistrer sa configuration résolue (qui contient des secrets).
 compose=['docker','compose'] if shutil.which('docker') else [str(root/'.local/docker-compose.exe')]
@@ -41,8 +41,9 @@ if Path(compose[0]).exists() or shutil.which(compose[0]):
     version=subprocess.run(compose+['version'],cwd=root,capture_output=True,text=True,encoding='utf-8',errors='replace')
     validation=subprocess.run(compose+['config','--quiet'],cwd=root,capture_output=True,text=True,encoding='utf-8',errors='replace')
     services=subprocess.run(compose+['config','--services'],cwd=root,capture_output=True,text=True,encoding='utf-8',errors='replace')
-    (out/'compose-validation.txt').write_text(version.stdout+f'Commande : docker compose config --quiet\nCode de sortie : {validation.returncode}\n'+validation.stderr+'\nServices définis :\n'+services.stdout,encoding='utf-8')
+    invocation='docker compose' if compose[0]=='docker' else 'docker-compose.exe (binaire autonome, équivalent à docker compose)'
+    (out/'compose-validation.txt').write_text(version.stdout+f'Commande : {invocation} config --quiet\nCode de sortie : {validation.returncode}\n'+validation.stderr+'\nServices définis :\n'+services.stdout,encoding='utf-8')
     assert validation.returncode==0,'Compose invalide'
     ps=subprocess.run(compose+['ps'],cwd=root,capture_output=True,text=True,encoding='utf-8',errors='replace')
-    (out/'docker-runtime.txt').write_text('Commande : docker compose ps\n'+f'Code de sortie : {ps.returncode}\n'+ps.stdout+ps.stderr,encoding='utf-8')
+    (out/'docker-runtime.txt').write_text(f'Commande : {invocation} ps\n'+f'Code de sortie : {ps.returncode}\n'+ps.stdout+ps.stderr,encoding='utf-8')
 print('Preuves collectées : Axon, Eureka, Config, Gateway, versions et Compose. Aucun secret enregistré.')

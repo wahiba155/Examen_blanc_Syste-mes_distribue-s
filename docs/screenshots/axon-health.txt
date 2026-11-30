@@ -33,7 +33,7 @@
           "total": 201843535872,
           "warnThreshold": 5368709120,
           "threshold": 536870912,
-          "free": 47982563328,
+          "free": 47972159488,
           "name": "[default-EVENT-event, ROOT, replication-logs, default-SNAPSHOT-snapshot]",
           "path": "C:\\"
         }

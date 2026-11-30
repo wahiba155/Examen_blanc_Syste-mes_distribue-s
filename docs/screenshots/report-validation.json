@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "numberedSections": 11,
+  "format": "A4 pour toutes les sections",
+  "embeddedFigures": 12,
+  "zipIntegrity": "OK",
+  "coverInformation": "OK",
+  "actualTestEvidence": "OK",
+  "pagination": "Pagination réellement calculée dans Microsoft Word, liée au SHA-256 du DOCX livré.",
+  "wordPages": 13,
+  "emptyPages": 0
+}

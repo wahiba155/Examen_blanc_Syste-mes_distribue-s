@@ -22,7 +22,7 @@ arrow('M300 270 H330 V230 H355','',0,0,true);
 box(700,165,265,110,'Auth :8081',['Login + BCrypt','JWT RSA / JWKS public']);
 arrow('M645 195 H700','login',656,184);
 arrow('M700 245 H645','JWKS',654,270,true);
-shapes.push('<text x="500" y="298" text-anchor="middle" font-size="16">GET → Query Side ; POST / PUT → Command Side ; JWT vérifié dans chaque API</text>');
+shapes.push('<text x="500" y="279" text-anchor="middle" font-size="14">GET → Query ; POST / PUT → Command</text><text x="500" y="301" text-anchor="middle" font-size="14">Validation JWT dans chaque API</text>');
 for(const [x,name,cp,qp,schema] of [[35,'Customer Service',8082,8083,'customer_query'],[365,'Inventory Service',8084,8085,'inventory_query'],[695,'Order Service',8086,8087,'order_query']]) {
   shapes.push(`<rect x="${x}" y="335" width="270" height="580" rx="12" fill="#fafcfe" stroke="#b6c9da"/><text x="${x+135}" y="364" text-anchor="middle" font-size="21" font-weight="bold">${name}</text>`);
   box(x+12,385,246,100,'Command Side :'+cp,['Command Controller','Commands / Aggregate']);
@@ -32,7 +32,7 @@ for(const [x,name,cp,qp,schema] of [[35,'Customer Service',8082,8083,'customer_q
   arrow(`M${x+135} 625 V690`,'projections',x+145,662);
   arrow(`M${x+135} 805 V840`);
 }
-arrow('M500 250 V325 H170 V335');arrow('M500 325 V335');arrow('M500 325 H830 V335');
+arrow('M500 250 V258 H660 V325 H170 V335');arrow('M500 325 V335');arrow('M660 325 H830 V335');
 box(47,535,906,90,'Axon Server :8124 — journal persistant Event Sourcing',['Bus de commandes / requêtes ; diffusion des événements aux Query Sides','Order vérifie client et produit (QueryGateway), puis réserve le stock (CommandGateway)'],'#dcecfb');
 box(680,935,285,65,'MySQL order_command',['Token de publication suivi']);
 arrow('M953 435 H985 V967 H965');

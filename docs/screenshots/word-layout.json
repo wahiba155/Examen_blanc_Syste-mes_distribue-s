@@ -1,0 +1,84 @@
+{
+  "pages": 13,
+  "sha256": "9952469c452a8e06ab0dab604104cd037038924dca35d3a69a9aaa9abdb6043f",
+  "details": [
+    {
+      "images": 0,
+      "preview": "UniversitéHassanIIdeCasablancaENSETMohammediaFilière:GLSIDModule:SystèmesdistribuésExamenblancS",
+      "page": 1,
+      "textCharacters": 1025
+    },
+    {
+      "images": 1,
+      "preview": "1.ArchitecturetechniqueduprojetIntroduction—Leprojetséparelesécrituresmétierdesconsultations.Cu",
+      "page": 2,
+      "textCharacters": 805
+    },
+    {
+      "images": 1,
+      "preview": "2.DiagrammedeclassesglobalObjectif:représenteruniquementlescinqentitésdusujetetleursrelations.L",
+      "page": 3,
+      "textCharacters": 826
+    },
+    {
+      "images": 1,
+      "preview": "3.Déploiementd’AxonServeretKafkaObjectif:disposerd’unjournald’événementsAxonetd’unbrokerKafkasé",
+      "page": 4,
+      "textCharacters": 981
+    },
+    {
+      "images": 2,
+      "preview": "4.DéveloppementdeCustomerServiceObjectif:ajouter,modifieretconsulterlesclients.LeCommandSideexp",
+      "page": 5,
+      "textCharacters": 987
+    },
+    {
+      "images": 2,
+      "preview": "5.Développementd’InventoryServiceObjectif:gérerlescatégories,produits,étatsetquantités.Category",
+      "page": 6,
+      "textCharacters": 1066
+    },
+    {
+      "images": 2,
+      "preview": "6.Développementd’OrderServiceObjectif:créerunecommandepourunclient,ajouterseslignes,calculerson",
+      "page": 7,
+      "textCharacters": 1377
+    },
+    {
+      "images": 1,
+      "preview": "7.ConfigurationdesservicestechniquesObjectif:centraliserlesparamètresetproposeruneentréeunique.",
+      "page": 8,
+      "textCharacters": 1218
+    },
+    {
+      "images": 1,
+      "preview": "8.RealTimeDataAnalyticsavecKafkaStreamsObjectif:calculerlenombreetlemontantdescommandessurdesfe",
+      "page": 9,
+      "textCharacters": 1353
+    },
+    {
+      "images": 1,
+      "preview": "9.DéveloppementdufrontendAngularObjectif:offrirlesseulespagesnécessaires:connexion,clients,cata",
+      "page": 10,
+      "textCharacters": 1246
+    },
+    {
+      "images": 0,
+      "preview": "10.SécurisationavecSpringSecurityetJWTObjectif:authentifieruncomptededémonstrationetprotégerles",
+      "page": 11,
+      "textCharacters": 1519
+    },
+    {
+      "images": 0,
+      "preview": "11.DéploiementavecDockerComposeObjectif:décrireledéploiementcompletdusystème.ComposecontientMyS",
+      "page": 12,
+      "textCharacters": 1907
+    },
+    {
+      "images": 0,
+      "preview": "ConclusionLesonzequestionssontcouvertesparlecodeetladocumentation.26vérificationsRESTsontconsig",
+      "page": 13,
+      "textCharacters": 780
+    }
+  ]
+}

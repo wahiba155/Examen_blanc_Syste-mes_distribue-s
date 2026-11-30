@@ -1,6 +1,6 @@
 """Génère le rapport à partir des diagrammes et des preuves réellement enregistrées."""
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime,timezone
 import json
 import subprocess
 from PIL import Image
@@ -13,6 +13,12 @@ from docx.oxml.ns import qn
 ROOT=Path(__file__).resolve().parents[1]
 PROOFS=ROOT/'docs/screenshots'
 doc=Document()
+doc.core_properties.author='Wahiba MOUSSAOUI'
+doc.core_properties.title='Examen blanc — Systèmes distribués'
+doc.core_properties.subject='Gestion des commandes avec CQRS et Event Sourcing'
+doc.core_properties.language='fr-FR'
+doc.core_properties.created=datetime.now(timezone.utc)
+doc.core_properties.modified=datetime.now(timezone.utc)
 section=doc.sections[0]
 section.page_width=Cm(21);section.page_height=Cm(29.7)
 section.top_margin=Cm(1.65);section.bottom_margin=Cm(1.6)
@@ -46,7 +52,7 @@ def picture(relative,caption,max_height=12):
         return
     with Image.open(image) as im: ratio=im.width/im.height
     width=min(17.2,max_height*ratio)
-    p=doc.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.add_run().add_picture(str(image),width=Cm(width))
+    p=doc.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.keep_with_next=True;p.add_run().add_picture(str(image),width=Cm(width))
     figure_number+=1
     p=doc.add_paragraph(f'Figure {figure_number} — {caption}','Caption');p.alignment=WD_ALIGN_PARAGRAPH.CENTER
 def table(headers,rows):
@@ -71,9 +77,9 @@ for text in ['Université Hassan II de Casablanca','ENSET Mohammedia','Filière 
     p=para(text);p.alignment=WD_ALIGN_PARAGRAPH.CENTER
 doc.add_paragraph().paragraph_format.space_after=Pt(18)
 p=doc.add_paragraph('Examen blanc\nSystèmes distribués','Title');p.alignment=WD_ALIGN_PARAGRAPH.CENTER
-p=para('Gestion des commandes avec une architecture microservices basée sur CQRS et Event Sourcing.');p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.runs[0].font.size=Pt(16)
+p=para('Sujet : Gestion des commandes avec une architecture microservices basée sur CQRS et Event Sourcing.');p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.runs[0].font.size=Pt(16)
 doc.add_paragraph()
-table(['Réalisation','Encadrement'],[['Wahiba MOUSSAOUI','Pr Mohamed YOUSSFI']])
+table(['Réalisé par','Encadré par'],[['Wahiba MOUSSAOUI','Pr Mohamed YOUSSFI']])
 p=para('Année universitaire : 2026-2027');p.alignment=WD_ALIGN_PARAGRAPH.CENTER
 para('Rapport de réalisation et de validation — code source, commandes de lancement et preuves joints au projet.')
 heading('Périmètre')
@@ -82,9 +88,8 @@ heading('Conditions de validation')
 para('Validation locale sous Windows : JDK Microsoft 21, Maven 3.9.9, Node.js 24.21.0, MySQL installé 26.7, Axon Server 2025.2.6 et Kafka Broker 3.9.1. Le client Kafka/Streams est aligné par Spring Boot (3.9.2). Le moteur Docker est absent : les conteneurs n’ont pas été démarrés. L’image MySQL prévue dans Compose est 8.4 ; son exécution n’est donc pas certifiée par les tests locaux.')
 
 new_section('1. Architecture technique du projet')
-heading('Introduction et objectif')
-para('Le projet sépare les écritures métier des consultations. Customer, Inventory et Order possèdent chacun deux modules Maven exécutables indépendamment. Les agrégats reconstruisent leur état à partir des événements Axon ; les projections MySQL sont alimentées de façon asynchrone par les Event Handlers.')
-picture('docs/diagrams/architecture.png','Architecture technique et flux de communication.',17)
+para('Introduction — Le projet sépare les écritures métier des consultations. Customer, Inventory et Order possèdent chacun deux modules Maven exécutables indépendamment. Les agrégats reconstruisent leur état à partir des événements Axon ; les projections MySQL sont alimentées de façon asynchrone par les Event Handlers.')
+picture('docs/diagrams/architecture.png','Architecture technique et flux de communication.',18.3)
 para('Les accès HTTP passent par la Gateway et portent un JWT. Les services valident également la signature et l’émetteur. Les vérifications interservices utilisent QueryGateway et les réservations utilisent CommandGateway via Axon Server. Le module common-events contient les contrats échangés, sans entité JPA ni service métier.')
 para('Vérification : compilation des 13 modules Maven (parent inclus), six exécutables métier distincts et configuration centralisée. Les tests REST de bout en bout sont consignés dans api-results.json.')
 
@@ -113,20 +118,26 @@ para('Les sorties originales sont conservées dans axon-health.txt et kafka-topi
 new_section('4. Développement de Customer Service')
 para('Objectif : ajouter, modifier et consulter les clients. Le Command Side expose POST/PUT et traite CreateCustomer/UpdateCustomer dans CustomerAggregate. CustomerSaved est écrit dans Axon Server ; CustomerProjection applique cet événement dans le schéma customer_query. Le Query Side traite les requêtes de détail et de liste.')
 picture('docs/screenshots/api-customer.png','Réponse réelle du Customer Query Side via la Gateway et JWT.',5)
-picture('docs/screenshots/angular-customer-create.png','Ajout réel d’un client depuis le formulaire Angular.',9)
+picture('docs/screenshots/angular-customers-focus.png' if (PROOFS/'angular-customers-focus.png').exists() else 'docs/screenshots/angular-customer-create.png','Clients réellement consultés dans Angular après ajout depuis le formulaire.',12)
 test_result('Customer :')
 para('Le runner dev prépare trois clients avec des identifiants fixes en passant par CommandGateway. Il vérifie le journal Axon avant création, pour ne pas dupliquer les données au redémarrage. Les écritures REST n’enregistrent jamais directement une projection.')
+reconstitution=load('event-sourcing.json',{})
+if reconstitution.get('success'):
+    para(f'Test de redémarrage réellement exécuté : {reconstitution["customerCountBefore"]} clients avant et {reconstitution["customerCountAfter"]} après, sans duplication. Une modification puis sa restauration passent par l’agrégat reconstitué ; le dernier token Axon passe de {reconstitution["axonLastTokenBefore"]} à {reconstitution["axonLastTokenAfter"]}. D’autres essais REST et navigateur ont ensuite ajouté des données de test.')
 
 new_section('5. Développement d’Inventory Service')
 para('Objectif : gérer les catégories, produits, états et quantités. CategoryAggregate valide les catégories. ProductAggregate contrôle le prix positif, le stock non négatif et l’existence de la catégorie via QueryGateway. Les états AVAILABLE, OUT_OF_STOCK, IN_PRODUCTION et ABANDONED sont conservés ; la rupture est automatique lorsque le stock disponible atteint zéro.')
 picture('docs/screenshots/api-inventory.png','Consultation réelle d’un produit via la Gateway.',4.5)
-picture('docs/screenshots/angular-inventory.png','Interface du catalogue et mise à jour du stock.',10)
+picture('docs/screenshots/angular-inventory-focus.png' if (PROOFS/'angular-inventory-focus.png').exists() else 'docs/screenshots/angular-inventory.png','Catalogue réel : produits, états et mise à jour du stock.',14)
 test_result('Inventory :')
+boundaries=load('validation-boundaries.json',{})
+if boundaries.get('success'): para('Les quantités fractionnaires sont également refusées avec HTTP 400, sans troncature implicite ; les précisions des prix et remises sont contrôlées. Voir validation-boundaries.json.')
 para('Le runner dev crée deux catégories et trois produits. Une attente bornée de la projection des catégories précède les commandes produit. Les réservations de stock, identifiées par commande, sont idempotentes et vérifiées dans l’agrégat produit, non dans une projection potentiellement en retard.')
 
 new_section('6. Développement d’Order Service')
 para('Objectif : créer une commande pour un client, ajouter ses lignes, calculer son total et suivre sa livraison. Le client et le produit sont recherchés par identifiants via Axon. Le prix unitaire est figé à l’ajout de la ligne. L’activation contrôle et réserve le stock disponible pour chaque produit.')
 picture('docs/screenshots/api-order.png','Détail réel d’une commande : lignes, état et total.',6)
+picture('docs/screenshots/angular-order-created.png' if (PROOFS/'angular-order-created.png').exists() else 'docs/screenshots/angular-order-detail.png','Commande saisie dans Angular : lignes, remise et total réels.',8)
 heading('Règles et événements')
 para('Transitions : CREATED → ACTIVATED → PREPARING → SHIPPED → DELIVERED ; CREATED → ABANDONED. Une commande activée ne reçoit plus de lignes. OrderCreated, OrderItemAdded, OrderActivated et OrderStatusChanged alimentent la projection. Seul OrderActivated est publié dans Kafka, par un processeur suivi dont le token est persisté dans order_command. L’accusé Kafka précède la validation du token ; les erreurs sont propagées pour déclencher une reprise.')
 test_result('Order :')
@@ -142,26 +153,31 @@ para('Toutes les opérations REST du scénario utilisent http://localhost:8080. 
 
 new_section('8. Real Time Data Analytics avec Kafka Streams')
 para('Objectif : calculer le nombre et le montant des commandes sur des fenêtres fixes de cinq secondes. L’événement est la première activation d’une commande. Le store persistant seen-orders filtre orderId avant l’agrégation ; son changelog Kafka et exactly_once_v2 protègent la reprise des traitements. Les fenêtres utilisent l’heure métier d’activation et sont exposées par GET /api/analytics/windows.')
-picture('docs/screenshots/angular-analytics.png','Résultats réellement calculés par Kafka Streams.',10)
+picture('docs/screenshots/angular-analytics-windows.png' if (PROOFS/'angular-analytics-windows.png').exists() else 'docs/screenshots/angular-analytics.png','Résultats réellement calculés par Kafka Streams.',10)
 if analytics:
-    w=analytics['window']; table(['Début (epoch ms)','Fin exclue','Nombre','Total MAD'],[[w['start'],w['end'],w['count'],w['total']]])
+    w=analytics['window']; table(['Début (epoch ms)','Fin exclue','Nombre','Total MAD'],[[w['start'],w['end'],w['count'],f"{w['total']:.2f}"]])
 test_result('Kafka Streams :')
 replay_file=PROOFS/'kafka-replay.txt'
 if replay_file.exists():
     heading('Répétition réelle d’un événement')
     code(replay_file.read_text(encoding='utf-8-sig',errors='replace').strip())
+if load('analytics-restart.json',{}).get('success'):
+    para('Après redémarrage d’Analytics en profil normal, une fenêtre déjà calculée est retrouvée avec le même nombre et le même montant. La preuve de restauration du store est conservée dans analytics-restart.json.')
 para('Une seule instance Analytics est prévue pour les requêtes locales de store. Les fenêtres sont conservées 24 heures, les 120 dernières fenêtres non vides sont exposées. Une fenêtre courante est provisoire ; aucune fenêtre vide n’est générée. Le dédoublonnage par commande reste conservé sans expiration dans ce projet pédagogique.')
 
 new_section('9. Développement du frontend Angular')
 para('Objectif : offrir les seules pages nécessaires : connexion, clients, catalogue, commandes et statistiques. Angular 21 utilise des composants standalone, des formulaires simples et HttpClient. Un interceptor ajoute le JWT stocké dans sessionStorage ; un guard protège les routes et une réponse 401 déconnecte l’utilisateur.')
-picture('docs/screenshots/angular-login.png','Page de connexion réelle, sans mot de passe affiché.',7)
-picture('docs/screenshots/angular-orders.png','Liste et détail des commandes, chargés depuis les API.',10)
+picture('docs/screenshots/angular-login-focus.png' if (PROOFS/'angular-login-focus.png').exists() else 'docs/screenshots/angular-login.png','Page de connexion réelle, sans mot de passe affiché.',9)
+table(['Page','Fonctions accessibles'],[['Connexion','Authentification simple, sans inscription'],['Clients','Ajout, modification et consultation'],['Catalogue','Catégories, produits, états et stock'],['Commandes','Création, lignes, total et changement d’état'],['Statistiques','Fenêtres Kafka Streams actualisées toutes les 2 secondes']])
 para('Résultat navigateur : '+('validé — '+', '.join(browser.get('checks',[]))+'.' if browser.get('success') else 'non validé dans les preuves disponibles.'))
+forms=load('frontend-forms.json',{})
+if forms.get('success'): para('Parcours des formulaires également validé : création de catégorie et produit, modification du prix, mise à jour du stock, création d’une commande et de deux lignes, remise de 13,37 %, total de 293,43 MAD puis activation. Aucun mock d’API n’est utilisé ; détails dans frontend-forms.json.')
 para('Compilation de production Angular exécutée. Les captures des pages Clients, Catalogue et Statistiques figurent dans les sections métier correspondantes. Aucune donnée simulée n’est injectée pour réaliser les captures.')
 
 new_section('10. Sécurisation avec Spring Security et JWT')
 para('Objectif : authentifier un compte de démonstration et protéger les accès aux données. Le mot de passe est fourni sous forme BCrypt par l’environnement. Auth signe un JWT RSA valable une heure ; Gateway et chaque application métier valident signature, expiration et émetteur distributed-order-system à l’aide de la clé publique JWKS.')
 rows=[(r['test'],'Réussi') for r in api['tests'] if r['success'] and any(k in r['test'] for k in ['JWT','Sécurité directe','Gateway :'])]
+if matching('Customer : commande'): rows.insert(2,('Consultation Customer avec un JWT valide via Gateway','HTTP 200'))
 table(['Test réellement exécuté','Résultat'],rows or [('Aucune preuve disponible','Non validé')])
 heading('Configuration minimale')
 para('Seuls POST /api/auth/token, JWKS et les contrôles de santé nécessaires sont publics dans les services concernés. Pas d’inscription, de récupération de mot de passe ni de gestion avancée des rôles. Les applications sont sans session serveur et les endpoints API sont protégés aussi lors d’un accès direct. Le token n’est jamais enregistré dans les preuves versionnées.')
